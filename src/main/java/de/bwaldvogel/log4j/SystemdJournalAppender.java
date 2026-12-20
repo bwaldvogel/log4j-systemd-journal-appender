@@ -46,7 +46,8 @@ public class SystemdJournalAppender extends AbstractAppender {
 
     private final String syslogFacility;
 
-    SystemdJournalAppender(String name, Filter filter, Layout<?> layout, boolean ignoreExceptions,
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    SystemdJournalAppender(String name, Filter filter, Layout layout, boolean ignoreExceptions,
                            SystemdJournalLibrary journalLibrary, boolean logSource, boolean logStacktrace, boolean logThreadName,
                            boolean logLoggerName, boolean logAppenderName, boolean logThreadContext, String threadContextPrefix, String syslogIdentifier, String syslogFacility) {
         super(name, filter, layout, ignoreExceptions, null);
@@ -66,6 +67,7 @@ public class SystemdJournalAppender extends AbstractAppender {
         this.syslogFacility = syslogFacility;
     }
 
+    @SuppressWarnings({"rawtypes", "unchecked"})
     @PluginFactory
     public static SystemdJournalAppender createAppender(@PluginAttribute("name") final String name,
             @PluginAttribute("ignoreExceptions") final String ignoreExceptionsString,
@@ -78,7 +80,7 @@ public class SystemdJournalAppender extends AbstractAppender {
             @PluginAttribute("threadContextPrefix") final String threadContextPrefix,
             @PluginAttribute("syslogIdentifier") final String syslogIdentifier,
             @PluginAttribute("syslogFacility") final String syslogFacility,
-            @PluginElement("Layout") final Layout<?> layout,
+            @PluginElement("Layout") final Layout layout,
             @PluginElement("Filter") final Filter filter,
             @PluginConfiguration final Configuration config) {
         final boolean ignoreExceptions = Booleans.parseBoolean(ignoreExceptionsString, true);
